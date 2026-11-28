@@ -319,12 +319,13 @@ def _patch(prompt, job):
             found = _find_file("diffusion_models", target) or _find_file("unet", target)
             if found:
                 inp["unet_name"] = found
-            for wkey, ckey in (("steps", "steps"), ("sampler_name", "sampler"), ("scheduler", "scheduler"),
-                               ("shift_video", "shift_video"), ("shift_audio", "shift_audio")):
-                if wkey in inp and not isinstance(inp[wkey], list):
-                    inp[wkey] = cfg[ckey]
-            if cfg.get("tau") and "tau" in inp:
-                inp["tau"] = cfg["tau"]
+            if cfg is not None:
+                for wkey, ckey in (("steps", "steps"), ("sampler_name", "sampler"), ("scheduler", "scheduler"),
+                                   ("shift_video", "shift_video"), ("shift_audio", "shift_audio")):
+                    if wkey in inp and not isinstance(inp[wkey], list):
+                        inp[wkey] = cfg[ckey]
+                if cfg.get("tau") and "tau" in inp:
+                    inp["tau"] = cfg["tau"]
         if cfg is not None:
             # Sampler/step/shift values live on dedicated nodes, not on the
             # unet loader — patch them by class_type or the preset would only

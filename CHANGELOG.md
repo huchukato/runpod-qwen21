@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.18
+
+Fix AttributeError crash on Qwen jobs: the job.model UNETLoader branch patched sampler/steps/tau from MINIMAX_CONFIGS even when job.config is absent (cfg=None) — sampler overrides now guarded by cfg is not None, Qwen jobs keep the workflow template's own sampler settings
+
 ## v1.0.17
 
 Fast worker registration: entrypoint materialization/volume-populate moved to a background subshell — handler.py starts immediately and ComfyUI boot waits on a prep-done marker, so cold starts and the Hub test deadline no longer include image prep
