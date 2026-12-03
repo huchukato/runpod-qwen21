@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.19
+
+entrypoint: drop the hardcoded sam_vit_b byte-size check (repair for a historical corrupt download — all volumes already repaired; hardcoded sizes drift and can force pointless re-downloads)
+
 ## v1.0.18
 
 Fix AttributeError crash on Qwen jobs: the job.model UNETLoader branch patched sampler/steps/tau from MINIMAX_CONFIGS even when job.config is absent (cfg=None) — sampler overrides now guarded by cfg is not None, Qwen jobs keep the workflow template's own sampler settings
