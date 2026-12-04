@@ -72,7 +72,7 @@ MINIMAX_CONFIGS = {
 
 # job["model"] → diffusion filename (Qwen Image 2.1 family)
 QWEN_MODELS = {
-    "standard":   "qwen_image_2.1_int8_convrot.safetensors",
+    "standard":   "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
     "turbo":      "qwen_image_2.1_turbo_int8_convrot.safetensors",
     "uncensored": "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
 }

@@ -5,7 +5,6 @@
 #
 # ══ Qwen Image Edit 2.1 stack ══
 # ── DiT: official Comfy-Org INT8 ConvRot ──
-diffusion_models	qwen_image_2.1_int8_convrot.safetensors	https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors
 diffusion_models	qwen_image_2.1_turbo_int8_convrot.safetensors	https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
 diffusion_models	qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors	https://huggingface.co/huchukato/garage/resolve/main/diffusion_models/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors
 # ── Text encoder: Heretic (uncensored) Qwen3-VL-8B INT8 ConvRot ──

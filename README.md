@@ -33,7 +33,7 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 
 | File | Source |
 | --- | --- |
-| `qwen_image_2.1_int8_convrot.safetensors` (+ `turbo`, `step90000`) | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) · [huchukato/garage](https://huggingface.co/huchukato/garage) |
+| `qwen_image_2.1_turbo_int8_convrot.safetensors`, `qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors` | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) · [huchukato/garage](https://huggingface.co/huchukato/garage) |
 | `qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors` | [craftingmod/Qwen3-VL-8B-Heretic-INT8](https://huggingface.co/craftingmod/Qwen3-VL-8B-Heretic-INT8) |
 | `qwen_image_2.1_vae_bf16.safetensors` | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) |
 | `elusarcas-qwen2-1-detailer-v1.safetensors` | [reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora](https://huggingface.co/reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora) |
@@ -58,7 +58,7 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 - `prompt` — patched into every `prompt` widget and `WildcardProcessor` node
 - `images` — URLs or base64, mapped to `LoadImage` nodes in id order
 - `image_size` — the picked size drives the Qwen workflows' canvas and the Pony loader's SDXL bucket + latent
-- `seed`, `params` (`{"node:widget": value}` overrides), `vl_preset`, `enhance`, `model` (`standard`/`turbo`/`uncensored` — patches the UNETLoader's `unet_name`)
+- `seed`, `params` (`{"node:widget": value}` overrides), `vl_preset`, `enhance`, `model` (`turbo`/`uncensored`; legacy `standard` aliases to uncensored — patches the UNETLoader's `unet_name`)
 - `"action": "health"` — returns `{"status": "ok", "workflows": […], "volume_mounted": bool}` without running a generation
 
 ## Custom nodes baked in
