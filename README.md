@@ -13,6 +13,7 @@ Built for [ForgeHub](https://github.com/huchukato/ForgeHub), a desktop + self-ho
 Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, job queue and outputs included. Paste your API key and it detects the endpoint by itself.
 
 [![Download ForgeHub](https://raw.githubusercontent.com/huchukato/runpod-qwen21/main/media/forgehub-release.jpeg)](https://github.com/huchukato/ForgeHub/releases/latest)
+[![Join the ForgeHub Discord](https://discord.com/api/guilds/1578889783093231737/widget.png?style=banner2)](https://discord.gg/kFJ26Hvazm)
 
 ## Workflows included
 
