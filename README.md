@@ -3,6 +3,7 @@
 # Qwen Image 2.1 — ComfyUI Serverless Worker
 
 [![Runpod](https://api.runpod.io/badge/huchukato/runpod-qwen21)](https://console.runpod.io/hub)
+[![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
 
 A production-ready [Runpod Serverless](https://docs.runpod.io/serverless/overview) worker running **Qwen Image 2.1** (official Comfy-Org INT8 ConvRot) on ComfyUI — text-to-image and image editing with wildcard prompt expansion, an uncensored Qwen3-VL prompt enhancer, and Pony/Illustrious checkpoint workflows.
 
@@ -13,7 +14,6 @@ Built for [ForgeHub](https://github.com/huchukato/ForgeHub), a desktop + self-ho
 Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, job queue and outputs included. Paste your API key and it detects the endpoint by itself.
 
 [![Download ForgeHub](https://raw.githubusercontent.com/huchukato/runpod-qwen21/main/media/forgehub-release.jpeg)](https://github.com/huchukato/ForgeHub/releases/latest)
-[![Join the ForgeHub Discord](https://discord.com/api/guilds/1578889783093231737/widget.png?style=banner2)](https://discord.gg/kFJ26Hvazm)
 
 ## Workflows included
 
