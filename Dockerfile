@@ -32,7 +32,8 @@ RUN echo "nodes bust: ${NODES_BUST}" && dl() { \
     dl kijai ComfyUI-KJNodes main ComfyUI-KJNodes && \
     dl yolain ComfyUI-Easy-Use main ComfyUI-Easy-Use && \
     dl ltdrdata ComfyUI-Impact-Pack Main ComfyUI-Impact-Pack && \
-    dl ltdrdata ComfyUI-Impact-Subpack main ComfyUI-Impact-Subpack
+    dl ltdrdata ComfyUI-Impact-Subpack main ComfyUI-Impact-Subpack && \
+    dl huchukato ComfyUI-HuggingFace main ComfyUI-HuggingFace
 
 
 # ──────────────────────────────────────────────────────────────────────────────

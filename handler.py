@@ -647,6 +647,158 @@ def _collect_outputs(history_entry, prompt, job, inline_used):
     return out, texts
 
 
+# ── LoRA management ops (bypass the ComfyUI queue) ────────────────────────────
+LORAS_DIR = "/runpod-volume/models/loras"
+
+
+def _lora_list():
+    out = []
+    if os.path.isdir(LORAS_DIR):
+        for name in sorted(os.listdir(LORAS_DIR)):
+            p = os.path.join(LORAS_DIR, name)
+            if os.path.isfile(p):
+                st = os.stat(p)
+                out.append({"name": name, "size": st.st_size, "mtime": int(st.st_mtime)})
+    return out
+
+
+def _lora_delete(inputs):
+    name = os.path.basename(str(inputs.get("name") or ""))
+    target = os.path.join(LORAS_DIR, name)
+    if not name or not os.path.isfile(target):
+        raise RuntimeError(f"not a lora file: {name!r}")
+    os.remove(target)
+    return {"deleted": name}
+
+
+def _lora_repo(inputs):
+    res = json.loads(_http("/api/huggingface/repo_tree", {
+        "repo_id": inputs.get("repo") or "huchukato/garage",
+        "path": inputs.get("path") or "loras",
+        "revision": inputs.get("revision") or "main",
+    }, timeout=60))
+    return res
+
+
+def _lora_download(inputs):
+    url = (inputs.get("url") or "").strip()
+    if not url:
+        raise RuntimeError("lora_download: missing 'url'")
+    payload = {"model_url_or_id": url, "model_type": "lora",
+               "save_root": LORAS_DIR, "num_connections": 8}
+    if inputs.get("filename"):
+        payload["custom_filename"] = inputs["filename"]
+    res = json.loads(_http("/api/huggingface/download", payload, timeout=60))
+    dl_id = res.get("download_id")
+    if not dl_id:
+        raise RuntimeError(f"download rejected: {res}")
+    deadline = time.time() + float(inputs.get("timeout", 480))
+    while time.time() < deadline:
+        time.sleep(3)
+        st = json.loads(_http("/api/huggingface/status", timeout=30))
+        for it in st.get("history", []):
+            if it.get("id") != dl_id:
+                continue
+            if it.get("status") == "completed":
+                return {"status": "completed", "id": dl_id}
+            raise RuntimeError(f"download {it.get('status')}: {it.get('error')}")
+    raise RuntimeError("download timed out")
+
+
+# ── LoRA chain injection ──────────────────────────────────────────────────────
+# inputs.loras = [{name, weight}] → insert a LoraLoader (or LoraLoaderModelOnly
+# when no CLIP chain exists) right after the model/clip loaders, rewiring the
+# consumers. No lora → prompt returned untouched.
+
+_LORA_CT = ("LoraLoader", "LoraLoaderModelOnly", "LoraLoaderOnly")
+_MODEL_ROOTS = {
+    "CheckpointLoaderSimple", "CheckpointLoader", "unCLIPCheckpointLoader",
+    "UNETLoader", "UNETLoaderGGUF", "UnetLoaderGGUF", "UNETLoaderGGUFAdvanced",
+    "DiffusionModelLoader", "UNETLoaderQwenImage",
+}
+_CLIP_ROOTS = {
+    "CLIPLoader", "CLIPLoaderGGUF", "DualCLIPLoader", "DualCLIPLoaderGGUF",
+    "TripleCLIPLoader", "TripleCLIPLoaderGGUF", "QuadrupleCLIPLoader",
+}
+
+
+def _inject_loras(prompt, loras):
+    if not loras:
+        return prompt
+
+    def is_lora_ct(ct):
+        return "lora" in str(ct).lower()
+
+    def consumers(nid, slot):
+        return [(m, key) for m, node in prompt.items()
+                for key, v in (node.get("inputs") or {}).items()
+                if isinstance(v, list) and len(v) == 2 and v[0] == nid and v[1] == slot]
+
+    def chain_end(root, in_key, out_slot):
+        cur, seen = root, set()
+        while cur[0] not in seen:
+            seen.add(cur[0])
+            nxt = [m for m, key in consumers(*cur)
+                   if key == in_key and is_lora_ct(prompt[m].get("class_type", ""))]
+            if not nxt:
+                return cur
+            cur = (nxt[0], out_slot)
+        return cur
+
+    model_roots = [nid for nid, n in prompt.items()
+                   if n.get("class_type") in _MODEL_ROOTS]
+    clip_roots = []
+    for nid, n in prompt.items():
+        ct = n.get("class_type", "")
+        if ct in _CLIP_ROOTS:
+            clip_roots.append((nid, 0))
+        elif ct in {"CheckpointLoaderSimple", "CheckpointLoader", "unCLIPCheckpointLoader"}:
+            clip_roots.append((nid, 1))
+    if not model_roots:
+        return prompt
+
+    n = 0
+    for mroot in model_roots:
+        m_end = chain_end((mroot, 0), "model", 0)
+        c_end = chain_end(clip_roots[0], "clip", 1) if clip_roots else None
+        prev_m, prev_c = m_end, c_end
+        last_id = None
+        for entry in loras:
+            if isinstance(entry, str):
+                name, weight = entry, 1.0
+            else:
+                name = entry.get("name") or entry.get("lora_name")
+                weight = float(entry.get("weight", entry.get("strength", 1.0)))
+            if not name:
+                continue
+            n += 1
+            nid = f"__lora{n}"
+            while nid in prompt:
+                nid += "_"
+            if c_end:
+                prompt[nid] = {"class_type": "LoraLoader", "inputs": {
+                    "model": list(prev_m), "clip": list(prev_c),
+                    "lora_name": name,
+                    "strength_model": weight, "strength_clip": weight}}
+                prev_m, prev_c = (nid, 0), (nid, 1)
+            else:
+                prompt[nid] = {"class_type": "LoraLoaderModelOnly", "inputs": {
+                    "model": list(prev_m), "lora_name": name,
+                    "strength_model": weight}}
+                prev_m = (nid, 0)
+            last_id = nid
+        if not last_id:
+            continue
+        for m, key in consumers(*m_end):
+            if m != last_id and not m.startswith("__lora"):
+                prompt[m]["inputs"][key] = [last_id, 0]
+        if c_end:
+            for m, key in consumers(*c_end):
+                if m != last_id and not m.startswith("__lora"):
+                    prompt[m]["inputs"][key] = [last_id, 1]
+    return prompt
+
+
 async def handler(job):
     print(f"[handler] job {job.get('id')} received", flush=True)
     inputs = job.get("input") or {}
@@ -660,6 +812,17 @@ async def handler(job):
             "workflows": sorted({p.name for d in (WF_SYNC_DIR, WORKFLOWS_DIR) for p in d.glob("*.json")}),
             "volume_mounted": os.path.isdir("/runpod-volume"),
         }
+    op = inputs.get("op")
+    if op == "lora_list":
+        return {"loras": _lora_list()}
+    if op == "lora_delete":
+        return _lora_delete(inputs)
+    if op == "lora_repo":
+        await _ensure_comfy()
+        return await asyncio.to_thread(_lora_repo, inputs)
+    if op == "lora_download":
+        await _ensure_comfy()
+        return await asyncio.to_thread(_lora_download, inputs)
     # Any real workload needs ComfyUI — wait for the background boot first.
     await _ensure_comfy()
     _prune_volume_outputs()
@@ -673,6 +836,7 @@ async def handler(job):
         wf = _load_workflow(inputs.get("workflow") or "")
         prompt = await asyncio.to_thread(_patch, wf, inputs)
     prompt = _apply_node_params(prompt, inputs.get("params"))
+    prompt = _inject_loras(prompt, inputs.get("loras"))
     print(f"[handler] queuing prompt ({len(prompt)} nodes)", flush=True)
     started = time.time()
     comfy_log = Path("/workspace/comfy.log")
