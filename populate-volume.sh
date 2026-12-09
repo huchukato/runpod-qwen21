@@ -28,6 +28,41 @@ fi
 exec 9>"$VOL_ROOT/.populate.lock"
 flock 9
 
+# ── Deprecated-model GC: remove files listed in models-deprecated.txt ──
+# Runs BEFORE populate so a full volume self-heals: free the old models'
+# space first, then download the replacements. Explicit allowlist only
+# (never touches user files); runs inside the flock.
+DEPRECATED="${DEPRECATED:-$SCRIPT_DIR/models-deprecated.txt}"
+if [ -f "$DEPRECATED" ]; then
+    while IFS=$'\t' read -r sub name; do
+        case "$sub" in ''|\#*) continue;; esac
+        dest="$M/$sub/$name"
+        if [ -f "$dest" ]; then
+            sz=$(du -h "$dest" | awk '{print $1}')
+            rm -f "$dest"
+            echo "populate: gc removed deprecated $sub/$name (freed $sz)"
+        fi
+    done < "$DEPRECATED"
+else
+    echo "populate: WARNING no deprecated-model list at $DEPRECATED — GC skipped" >&2
+fi
+
+# Orphan partials: a .tmp/.tmp_hf_* whose final file left the manifest can never
+# complete — it only holds quota space hostage.
+while IFS= read -r -d '' tmp; do
+    base="$(basename "$tmp")"
+    case "$base" in
+        .tmp_hf_*) target="${base#.tmp_hf_}";;
+        *.tmp)     target="${base%.tmp}";;
+        *)         continue;;
+    esac
+    if ! grep -qF "$target" "$MANIFEST"; then
+        sz=$(du -sh "$tmp" 2>/dev/null | awk '{print $1}')
+        rm -rf "$tmp"
+        echo "populate: gc removed orphan partial $base (freed $sz)"
+    fi
+done < <(find "$M" -mindepth 2 \( -name '*.tmp' -o -name '.tmp_hf_*' \) -print0 2>/dev/null)
+
 echo "populate: free space on $VOL_ROOT: $(df -h "$VOL_ROOT" | awk 'NR==2{print $4" of "$2}')"
 total=$(grep -vc '^\s*\(#\|$\)' "$MANIFEST")
 done_n=0

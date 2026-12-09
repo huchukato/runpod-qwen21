@@ -1,0 +1,6 @@
+# Deprecated models — removed from the network volume by populate-volume.sh
+# (GC pass before populate). Format (tab-separated): <models subdir>	<filename>
+# List here every file dropped from models-manifest.txt so existing volumes
+# self-clean on the next cold boot instead of orphaning tens of GB.
+diffusion_models	qwen-image-2.1-stdit-R0300-INT8-ComRol-comfy.safetensors
+diffusion_models	qwen_image_2.1_int8_convrot.safetensors

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.21
+
+Add the deprecated-model GC to populate (models-deprecated.txt allowlist + orphan .tmp/.tmp_hf_* partial cleanup) — the same self-healing the MMH3 worker got, on the same shared volume. First entries retire the pre-ConvRot stdit R0300 DiT and the non-turbo int8 ConvRot DiT.
+
+
 ## v1.0.19
 
 entrypoint: drop the hardcoded sam_vit_b byte-size check (repair for a historical corrupt download — all volumes already repaired; hardcoded sizes drift and can force pointless re-downloads)
