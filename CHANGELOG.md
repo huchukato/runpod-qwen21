@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.23
+
+Checkpoint ops on the volume — `ckpt_list`/`ckpt_delete` hit `/runpod-volume/models/checkpoints` directly (no ComfyUI cold start), `ckpt_repo`/`ckpt_download` go through the HF node (garage `checkpoints/` browse + download). Jobs can pass `checkpoint` to swap the base model: every `ckpt_name` input in the graph is rewritten — no workflow edit needed. Also slims the image manifest: only 2 Pony/Illustrious ckpts auto-download (ilustmix + pmpIncaseStyle), the other three stay on the HF garage for on-demand fetch, and the non-turbo step90000 DiT is out now that all Qwen workflows are turbo.
+
 ## v1.0.22
 
 LoRA management + injection: ships the ComfyUI-HuggingFace node in custom_nodes and handler ops to manage the volume's loras dir — `lora_list`/`lora_delete` hit `/runpod-volume/models/loras` directly (no ComfyUI cold start), `lora_repo`/`lora_download` go through the node's API (HF repo browse + download onto the volume). Jobs can now also pass `loras: [{name, weight}]` — the handler injects a LoraLoader/LoraLoaderModelOnly chain after the model loaders and rewires consumers, so any workflow gains optional LoRA support without baking loader nodes into the graph.

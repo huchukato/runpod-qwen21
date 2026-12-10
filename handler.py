@@ -649,6 +649,7 @@ def _collect_outputs(history_entry, prompt, job, inline_used):
 
 # ── LoRA management ops (bypass the ComfyUI queue) ────────────────────────────
 LORAS_DIR = "/runpod-volume/models/loras"
+CKPTS_DIR = "/runpod-volume/models/checkpoints"
 
 
 def _lora_list():
@@ -703,6 +704,72 @@ def _lora_download(inputs):
                 return {"status": "completed", "id": dl_id}
             raise RuntimeError(f"download {it.get('status')}: {it.get('error')}")
     raise RuntimeError("download timed out")
+
+
+def _ckpt_list():
+    out = []
+    if os.path.isdir(CKPTS_DIR):
+        for name in sorted(os.listdir(CKPTS_DIR)):
+            p = os.path.join(CKPTS_DIR, name)
+            if os.path.isfile(p):
+                st = os.stat(p)
+                out.append({"name": name, "size": st.st_size, "mtime": int(st.st_mtime)})
+    return out
+
+
+def _ckpt_delete(inputs):
+    name = os.path.basename(str(inputs.get("name") or ""))
+    target = os.path.join(CKPTS_DIR, name)
+    if not name or not os.path.isfile(target):
+        raise RuntimeError(f"not a checkpoint file: {name!r}")
+    os.remove(target)
+    return {"deleted": name}
+
+
+def _ckpt_repo(inputs):
+    res = json.loads(_http("/api/huggingface/repo_tree", {
+        "repo_id": inputs.get("repo") or "huchukato/garage",
+        "path": inputs.get("path") or "checkpoints",
+        "revision": inputs.get("revision") or "main",
+    }, timeout=60))
+    return res
+
+
+def _ckpt_download(inputs):
+    url = (inputs.get("url") or "").strip()
+    if not url:
+        raise RuntimeError("ckpt_download: missing 'url'")
+    payload = {"model_url_or_id": url, "model_type": "checkpoint",
+               "save_root": CKPTS_DIR, "num_connections": 8}
+    if inputs.get("filename"):
+        payload["custom_filename"] = inputs["filename"]
+    res = json.loads(_http("/api/huggingface/download", payload, timeout=60))
+    dl_id = res.get("download_id")
+    if not dl_id:
+        raise RuntimeError(f"download rejected: {res}")
+    deadline = time.time() + float(inputs.get("timeout", 480))
+    while time.time() < deadline:
+        time.sleep(3)
+        st = json.loads(_http("/api/huggingface/status", timeout=30))
+        for it in st.get("history", []):
+            if it.get("id") != dl_id:
+                continue
+            if it.get("status") == "completed":
+                return {"status": "completed", "id": dl_id}
+            raise RuntimeError(f"download {it.get('status')}: {it.get('error')}")
+    raise RuntimeError("download timed out")
+
+
+def _swap_checkpoint(prompt, ckpt):
+    # inputs.checkpoint = ckpt filename on the volume → rewrite every ckpt_name
+    # (CheckpointLoader / easy fullLoader share the same input name).
+    if not ckpt:
+        return prompt
+    for n in prompt.values():
+        inp = n.get("inputs")
+        if isinstance(inp, dict) and "ckpt_name" in inp:
+            inp["ckpt_name"] = ckpt
+    return prompt
 
 
 # ── LoRA chain injection ──────────────────────────────────────────────────────
@@ -823,6 +890,16 @@ async def handler(job):
     if op == "lora_download":
         await _ensure_comfy()
         return await asyncio.to_thread(_lora_download, inputs)
+    if op == "ckpt_list":
+        return {"checkpoints": _ckpt_list()}
+    if op == "ckpt_delete":
+        return _ckpt_delete(inputs)
+    if op == "ckpt_repo":
+        await _ensure_comfy()
+        return await asyncio.to_thread(_ckpt_repo, inputs)
+    if op == "ckpt_download":
+        await _ensure_comfy()
+        return await asyncio.to_thread(_ckpt_download, inputs)
     # Any real workload needs ComfyUI — wait for the background boot first.
     await _ensure_comfy()
     _prune_volume_outputs()
@@ -837,6 +914,7 @@ async def handler(job):
         prompt = await asyncio.to_thread(_patch, wf, inputs)
     prompt = _apply_node_params(prompt, inputs.get("params"))
     prompt = _inject_loras(prompt, inputs.get("loras"))
+    prompt = _swap_checkpoint(prompt, inputs.get("checkpoint"))
     print(f"[handler] queuing prompt ({len(prompt)} nodes)", flush=True)
     started = time.time()
     comfy_log = Path("/workspace/comfy.log")

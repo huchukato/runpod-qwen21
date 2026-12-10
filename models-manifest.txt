@@ -6,7 +6,6 @@
 # ══ Qwen Image Edit 2.1 stack ══
 # ── DiT: official Comfy-Org INT8 ConvRot ──
 diffusion_models	qwen_image_2.1_turbo_int8_convrot.safetensors	https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
-diffusion_models	qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors	https://huggingface.co/huchukato/garage/resolve/main/diffusion_models/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors
 # ── Text encoder: Heretic (uncensored) Qwen3-VL-8B INT8 ConvRot ──
 text_encoders	qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors	https://huggingface.co/craftingmod/Qwen3-VL-8B-Heretic-INT8/resolve/main/qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors
 # ── VAE bf16 ──
@@ -15,10 +14,11 @@ vae	qwen_image_2.1_vae_bf16.safetensors	https://huggingface.co/Comfy-Org/Qwen-Im
 loras	elusarcas-qwen2-1-detailer-v1.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/qwen/elusarcas-qwen2-1-detailer-v1.safetensors
 # ══ Pony / Illustrious checkpoints ══
 checkpoints	ilustmix_v111.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/illustrious/ilustmix_v111.safetensors
-checkpoints	pimpmypony_pmpRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpRealAnime.safetensors
-checkpoints	pony_realism_stable_yogi_illustrious_v55.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pony/realism_stable_yogi_illustrious_v55.safetensors
-checkpoints	pimpmypony_pmpSemiRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpSemiRealAnime.safetensors
 checkpoints	pimpmypony_pmpIncaseStyle.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpIncaseStyle.safetensors
+# ── Extra checkpoints kept off the auto-download (slim image for new users; fetch via the checkpoint panel or HF links) ──
+# checkpoints	pimpmypony_pmpRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpRealAnime.safetensors
+# checkpoints	pony_realism_stable_yogi_illustrious_v55.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pony/realism_stable_yogi_illustrious_v55.safetensors
+# checkpoints	pimpmypony_pmpSemiRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpSemiRealAnime.safetensors
 # ── HiresFix upscaler (easy hiresFix → models/upscale_models) ──
 upscale_models	4xUltrasharp_4xUltrasharpV10.pth	https://huggingface.co/huchukato/garage/resolve/main/upscale_models/4xUltrasharp_4xUltrasharpV10.pth
 # ── Face Detailer (Easy-Use → Impact) detector models ──
