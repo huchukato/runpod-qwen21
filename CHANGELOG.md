@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+
+Dotted state params — `_apply_node_params` now understands `{nid}:{State}.{field}` keys (writes the field inside the node's state JSON instead of a literal `inputs` key). This makes the `SaveImageState.format` selector actually effective — the jpg/png pill shipped in ForgeHub 0.3.8 was writing a dead key on every recipe with a SaveImage node (Krea, Qwen, Pony). Same syntax covers the other state fields (`quality`, `pattern`, `embedWorkflow`) for free if they ever get exposed.
+
 ## v1.1.0
 
 Krea 2 support — the image now ships the Krea 2 Turbo stack alongside Qwen 2.1: `krea2_turbo_int8_convrot` DiT (Comfy-Org), `qwen3-vl-4b-heretic_int8` text encoder (the 4B is required — the 8B is not interchangeable), `qwen_image_vae` (Qwen-Image v1 VAE, distinct from the 2.1 bf16), and the conradlocke v2 edit LoRAs (identity + general edit). Adds the `comfyui-krea2edit` node pack (Krea2EditModelPatch / Krea2EditGroundedEncode). New job params for Krea recipes: `edit_lora` (toggles the baked edit LoRA in PixaromaLoraLoader's state), `edit_lora_strength` (writes `sm`), and `grounding_px` (sets the grounded-encode resolution on every Krea2EditGroundedEncode).
