@@ -273,7 +273,7 @@ def _patch(prompt, job):
         # Edit-LoRA toggle (Krea recipes): job.edit_lora=false flips every
         # LoRA off inside PixaromaLoraLoader's JSON state — the node stays in
         # the chain and passes the model through untouched.
-        if (job.get("edit_lora") is False or job.get("edit_lora_strength") is not None) and ct == "PixaromaLoraLoader":
+        if (job.get("edit_lora") is False or job.get("edit_lora_strength") is not None or job.get("edit_lora_file")) and ct == "PixaromaLoraLoader":
             try:
                 st = json.loads(inp.get("LoraLoaderState") or "{}")
                 for l in st.get("loras", []):
@@ -281,6 +281,8 @@ def _patch(prompt, job):
                         l["on"] = False
                     if job.get("edit_lora_strength") is not None:
                         l["sm"] = float(job["edit_lora_strength"])
+                    if job.get("edit_lora_file"):
+                        l["name"] = str(job["edit_lora_file"])
                 inp["LoraLoaderState"] = json.dumps(st)
             except Exception:
                 pass
