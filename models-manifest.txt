@@ -27,3 +27,13 @@ sams	sam_vit_b_01ec64.pth	https://huggingface.co/huchukato/garage/resolve/main/s
 # ── QwenVL-Mod enhancer LLM: Defiant-Fable NEO-MAX Q6_K + mmproj ──
 LLM/GGUF	Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf	https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/resolve/main/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf
 LLM/GGUF	mmproj-BF16.gguf	https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/resolve/main/mmproj-BF16.gguf
+# ══ Krea 2 stack (edit + T2I on Qwen-Image base) ══
+# ── DiT: official Comfy-Org Turbo INT8 ConvRot ──
+diffusion_models	krea2_turbo_int8_convrot.safetensors	https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors
+# ── Text encoder: Heretic (uncensored) Qwen3-VL-4B INT8 ──
+text_encoders	qwen3-vl-4b-heretic_int8.safetensors	https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI/resolve/main/qwen3-vl-4b-heretic_int8.safetensors
+# ── VAE: Qwen-Image v1 VAE (Krea 2 base — different from the 2.1 bf16) ──
+vae	qwen_image_vae.safetensors	https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors
+# ── conradlocke edit LoRAs (V2: identity restage + instruction edit) ──
+loras	krea2_identity_edit_v2.safetensors	https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v2.safetensors
+loras	krea2_general_edit_v2.safetensors	https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_general_edit_v2.safetensors

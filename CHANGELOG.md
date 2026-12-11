@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0
+
+Krea 2 support — the image now ships the Krea 2 Turbo stack alongside Qwen 2.1: `krea2_turbo_int8_convrot` DiT (Comfy-Org), `qwen3-vl-4b-heretic_int8` text encoder (the 4B is required — the 8B is not interchangeable), `qwen_image_vae` (Qwen-Image v1 VAE, distinct from the 2.1 bf16), and the conradlocke v2 edit LoRAs (identity + general edit). Adds the `comfyui-krea2edit` node pack (Krea2EditModelPatch / Krea2EditGroundedEncode). New job params for Krea recipes: `edit_lora` (toggles the baked edit LoRA in PixaromaLoraLoader's state), `edit_lora_strength` (writes `sm`), and `grounding_px` (sets the grounded-encode resolution on every Krea2EditGroundedEncode).
+
 ## v1.0.24
 
 Idempotent deletes — `lora_delete`/`ckpt_delete` on an already-absent file return `already_gone: true` instead of raising, so a stale panel list or a retry no longer surfaces a 502.

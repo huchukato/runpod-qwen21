@@ -270,6 +270,25 @@ def _patch(prompt, job):
                     inp[wkey] = job["vl_preset"]
         if "passthrough" in inp:
             inp["passthrough"] = job.get("enhance") is False
+        # Edit-LoRA toggle (Krea recipes): job.edit_lora=false flips every
+        # LoRA off inside PixaromaLoraLoader's JSON state — the node stays in
+        # the chain and passes the model through untouched.
+        if (job.get("edit_lora") is False or job.get("edit_lora_strength") is not None) and ct == "PixaromaLoraLoader":
+            try:
+                st = json.loads(inp.get("LoraLoaderState") or "{}")
+                for l in st.get("loras", []):
+                    if job.get("edit_lora") is False:
+                        l["on"] = False
+                    if job.get("edit_lora_strength") is not None:
+                        l["sm"] = float(job["edit_lora_strength"])
+                inp["LoraLoaderState"] = json.dumps(st)
+            except Exception:
+                pass
+        if job.get("grounding_px") and ct == "Krea2EditGroundedEncode":
+            try:
+                inp["grounding_px"] = int(job["grounding_px"])
+            except (TypeError, ValueError):
+                pass
         if job.get("seconds"):
             sec = int(job["seconds"])
             if "duration" in inp:
