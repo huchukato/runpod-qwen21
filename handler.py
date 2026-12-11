@@ -666,8 +666,10 @@ def _lora_list():
 def _lora_delete(inputs):
     name = os.path.basename(str(inputs.get("name") or ""))
     target = os.path.join(LORAS_DIR, name)
-    if not name or not os.path.isfile(target):
-        raise RuntimeError(f"not a lora file: {name!r}")
+    if not name:
+        raise RuntimeError("missing lora name")
+    if not os.path.isfile(target):
+        return {"deleted": name, "already_gone": True}
     os.remove(target)
     return {"deleted": name}
 
@@ -720,8 +722,10 @@ def _ckpt_list():
 def _ckpt_delete(inputs):
     name = os.path.basename(str(inputs.get("name") or ""))
     target = os.path.join(CKPTS_DIR, name)
-    if not name or not os.path.isfile(target):
-        raise RuntimeError(f"not a checkpoint file: {name!r}")
+    if not name:
+        raise RuntimeError("missing checkpoint name")
+    if not os.path.isfile(target):
+        return {"deleted": name, "already_gone": True}
     os.remove(target)
     return {"deleted": name}
 

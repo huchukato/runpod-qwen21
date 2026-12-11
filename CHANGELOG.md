@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.24
+
+Idempotent deletes — `lora_delete`/`ckpt_delete` on an already-absent file return `already_gone: true` instead of raising, so a stale panel list or a retry no longer surfaces a 502.
+
 ## v1.0.23
 
 Checkpoint ops on the volume — `ckpt_list`/`ckpt_delete` hit `/runpod-volume/models/checkpoints` directly (no ComfyUI cold start), `ckpt_repo`/`ckpt_download` go through the HF node (garage `checkpoints/` browse + download). Jobs can pass `checkpoint` to swap the base model: every `ckpt_name` input in the graph is rewritten — no workflow edit needed. Also slims the image manifest: only 2 Pony/Illustrious ckpts auto-download (ilustmix + pmpIncaseStyle), the other three stay on the HF garage for on-demand fetch, and the non-turbo step90000 DiT is out now that all Qwen workflows are turbo.
