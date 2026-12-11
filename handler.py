@@ -532,7 +532,17 @@ def _apply_node_params(prompt, params):
         node_id, _, widget = key.rpartition(":")
         node = prompt.get(node_id)
         if isinstance(node, dict) and widget:
-            node.setdefault("inputs", {})[widget] = value
+            if "." in widget:
+                state_key, _, field = widget.partition(".")
+                inp = node.setdefault("inputs", {})
+                try:
+                    state = json.loads(inp.get(state_key) or "{}")
+                except json.JSONDecodeError:
+                    state = {}
+                state[field] = value
+                inp[state_key] = json.dumps(state)
+            else:
+                node.setdefault("inputs", {})[widget] = value
     return prompt
 
 
