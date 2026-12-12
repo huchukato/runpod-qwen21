@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.2
+
+Krea edit knobs — `edit_lora_file` job param swaps the LoRA name inside PixaromaLoraLoader's state (lets a recipe pick a different edit LoRA without touching the graph), and `grounding_px` accepts MP values (`"1MP"`) in addition to raw pixels: the handler converts them to a longest-side cap using the output `image_size` aspect ratio (cap 4096), so ForgeHub can expose the encoder resolution in MP filtered by the chosen output size. Plain integers keep working unchanged.
+
 ## v1.1.1
 
 Dotted state params — `_apply_node_params` now understands `{nid}:{State}.{field}` keys (writes the field inside the node's state JSON instead of a literal `inputs` key). This makes the `SaveImageState.format` selector actually effective — the jpg/png pill shipped in ForgeHub 0.3.8 was writing a dead key on every recipe with a SaveImage node (Krea, Qwen, Pony). Same syntax covers the other state fields (`quality`, `pattern`, `embedWorkflow`) for free if they ever get exposed.

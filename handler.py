@@ -290,7 +290,11 @@ def _patch(prompt, job):
             try:
                 inp["grounding_px"] = int(job["grounding_px"])
             except (TypeError, ValueError):
-                pass
+                gm = re.match(r"([\d.]+)\s*MP", str(job["grounding_px"]), re.I)
+                if gm:
+                    sm = re.match(r"(\d+)\s*x\s*(\d+)", str(job.get("image_size") or ""))
+                    ar = max(int(sm[1]), int(sm[2])) / min(int(sm[1]), int(sm[2])) if sm else 1.0
+                    inp["grounding_px"] = min(4096, round((float(gm[1]) * 1e6 * ar) ** 0.5))
         if job.get("seconds"):
             sec = int(job["seconds"])
             if "duration" in inp:
