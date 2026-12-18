@@ -2,7 +2,7 @@
 
 # Qwen Image 2.1 — ComfyUI Serverless Worker
 
-[![Runpod](https://api.runpod.io/badge/huchukato/runpod-qwen21)](https://console.runpod.io/hub)
+[![Runpod](https://api.runpod.io/badge/huchukato/runpod-qwen21)](https://get.runpod.io/huchukato-wrk-qwen21?sid1=github)
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
 
 A production-ready [Runpod Serverless](https://docs.runpod.io/serverless/overview) worker running **Qwen Image 2.1** and **Krea 2** (official Comfy-Org INT8 ConvRot) on ComfyUI — text-to-image and image editing with wildcard prompt expansion, an uncensored Qwen3-VL prompt enhancer, and Pony/Illustrious checkpoint workflows.
