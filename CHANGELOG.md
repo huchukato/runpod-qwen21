@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.3
+
+Volume ops download external URLs: the baked ComfyUI-HuggingFace node (1.1.5) accepts direct links from any host — Civitai `api/download` and Civitai model-page links (`?modelVersionId=` + optional `&token=`) included — so `lora_download`/`ckpt_download`/`dm_download` can pull gated Civitai LoRAs straight to the network volume.
+
 ## v1.1.2
 
 Krea edit knobs — `edit_lora_file` job param swaps the LoRA name inside PixaromaLoraLoader's state (lets a recipe pick a different edit LoRA without touching the graph), and `grounding_px` accepts MP values (`"1MP"`) in addition to raw pixels: the handler converts them to a longest-side cap using the output `image_size` aspect ratio (cap 4096), so ForgeHub can expose the encoder resolution in MP filtered by the chosen output size. Plain integers keep working unchanged.
