@@ -24,9 +24,9 @@ upscale_models	4xUltrasharp_4xUltrasharpV10.pth	https://huggingface.co/huchukato
 # ── Face Detailer (Easy-Use → Impact) detector models ──
 ultralytics/bbox	face_yolov8m.pt	https://huggingface.co/huchukato/garage/resolve/main/ultralytics/bbox/face_yolov8m.pt
 sams	sam_vit_b_01ec64.pth	https://huggingface.co/huchukato/garage/resolve/main/sams/sam_vit_b_01ec64.pth
-# ── QwenVL-Mod enhancer LLM: Defiant-Fable NEO-MAX Q6_K + mmproj ──
-LLM/GGUF	Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf	https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/resolve/main/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf
-LLM/GGUF	mmproj-BF16.gguf	https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/resolve/main/mmproj-BF16.gguf
+# ── QwenVL-Mod enhancer LLM: Heretic Forge Q6_K + mmproj ──
+LLM/GGUF	qwen35-9b-heretic-forge-Q6_K.gguf	https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF/resolve/main/qwen35-9b-heretic-forge-Q6_K.gguf
+LLM/GGUF	mmproj-BF16.gguf	https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF/resolve/main/mmproj-BF16.gguf
 # ══ Krea 2 stack (edit + T2I on Qwen-Image base) ══
 # ── DiT: official Comfy-Org Turbo INT8 ConvRot ──
 diffusion_models	krea2_turbo_int8_convrot.safetensors	https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors

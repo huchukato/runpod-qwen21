@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.4
+
+Enhancer LLM swapped to our own finetune — `qwen35-9b-heretic-forge-Q6_K.gguf`, `mmproj-BF16.gguf` now fetched from `huchukato/qwen35-9b-heretic-forge-GGUF`; both old DavidAU files moved to `models-deprecated.txt` so existing volumes GC them.
+
 ## v1.1.3
 
 Volume ops download external URLs: the baked ComfyUI-HuggingFace node (1.1.5) accepts direct links from any host — Civitai `api/download` and Civitai model-page links (`?modelVersionId=` + optional `&token=`) included — so `lora_download`/`ckpt_download`/`dm_download` can pull gated Civitai LoRAs straight to the network volume.

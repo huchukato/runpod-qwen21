@@ -41,7 +41,7 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 | `qwen_image_2.1_vae_bf16.safetensors` | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) |
 | `elusarcas-qwen2-1-detailer-v1.safetensors` | [reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora](https://huggingface.co/reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora) |
 | `ilustmix_v111`, `pimpmypony_pmpIncaseStyle` (other Pony/Illustrious ckpts stay on the garage — fetch via the checkpoint panel) | [huchukato/garage](https://huggingface.co/huchukato/garage) |
-| `Qwen3.5-9B-…-Q6_K.gguf` + `mmproj-BF16.gguf` | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-…-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) |
+| `qwen35-9b-heretic-forge-Q6_K.gguf` + `mmproj-BF16.gguf` | [huchukato/qwen35-9b-heretic-forge-GGUF](https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF) |
 | `krea2_turbo_int8_convrot.safetensors` + `qwen_image_vae.safetensors` | [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) |
 | `qwen3-vl-4b-heretic_int8.safetensors` (Krea text encoder) | [DreamFast/Qwen3-VL-4b-Heretic-ComfyUI](https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI) |
 | `krea2_identity_edit_v2` + `krea2_general_edit_v2.safetensors` | [conradlocke/krea2-identity-edit](https://huggingface.co/conradlocke/krea2-identity-edit) |
