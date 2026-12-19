@@ -17,6 +17,10 @@ FROM huchukato/comfyui-base:cu130
 # ──────────────────────────────────────────────────────────────────────────────
 # NODES_BUST: bump (--build-arg NODES_BUST=<n>) to re-clone the nodes when a
 # custom node repo changed but this RUN's command didn't.
+# Cache-bust: these feeds change only when the repo's branch moves,
+# so Docker re-clones a node repo exactly when it actually updated.
+ADD https://github.com/huchukato/ComfyUI-QwenVL-Mod/commits/main.atom /tmp/head-ComfyUI-QwenVL-Mod.atom
+ADD https://github.com/huchukato/ComfyUI-HuggingFace/commits/main.atom /tmp/head-ComfyUI-HuggingFace.atom
 ARG NODES_BUST=0
 ENV GIT_TERMINAL_PROMPT=0
 RUN echo "nodes bust: ${NODES_BUST}" && dl() { \

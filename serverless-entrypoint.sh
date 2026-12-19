@@ -23,6 +23,12 @@ rm -f "$PREP_DONE"
         cp -a "$BAKED/." "$COMFYUI_DIR/"
     fi
 
+    # Log the exact node pack commits baked into this image — makes stale-layer
+    # incidents visible in the worker log instead of guessing.
+    for d in "$COMFYUI_DIR"/custom_nodes/*/; do
+        printf 'node %s @ %s\n' "$(basename "$d")" "$(git -C "$d" rev-parse --short HEAD 2>/dev/null || echo n/a)"
+    done
+
     # Models live on the RunPod network volume — populated once by
     # populate-gguf-volume.sh, shared across every serverless worker.
     cat > "$COMFYUI_DIR/extra_model_paths.yaml" << 'YAML'

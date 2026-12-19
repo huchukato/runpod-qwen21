@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.5
+
+Node pack cache-bust (same stale-`dl` layer issue as mmh3 — the image shipped a pre-Heretic-Forge catalog, rejecting `GGUF: qwen35-9b-heretic-forge-Q6_K.gguf` at prompt validation). Worker boot now logs every custom_nodes commit.
+
 ## v1.1.4
 
 Enhancer LLM swapped to our own finetune — `qwen35-9b-heretic-forge-Q6_K.gguf`, `mmproj-BF16.gguf` now fetched from `huchukato/qwen35-9b-heretic-forge-GGUF`; both old DavidAU files moved to `models-deprecated.txt` so existing volumes GC them.
