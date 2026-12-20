@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.7
+
+handler: new `chat` op — forwards Prompt Assist chat requests to the in-worker ComfyUI's `/qwenvl/chat` route (QwenVL-Mod, Heretic Forge GGUF + mmproj on the volume). Lets ForgeHub use our own VL model as the Prompt Assist backend — sees reference images, uncensored, no external LLM key.
+
 ## v1.1.6
 
 populate: `mmproj-BF16.gguf` sat in both the manifest and the deprecated list — every cold boot GC deleted it then populate re-downloaded it. Removed from deprecated; the GC now also skips any entry still present in the manifest so the collision can't recur.

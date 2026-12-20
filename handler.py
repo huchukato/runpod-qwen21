@@ -939,6 +939,19 @@ async def handler(job):
     if op == "ckpt_download":
         await _ensure_comfy()
         return await asyncio.to_thread(_ckpt_download, inputs)
+    if op == "chat":
+        # /qwenvl/chat is served by ComfyUI's QwenVL-Mod — it must be up.
+        await _ensure_comfy()
+        return json.loads(await asyncio.to_thread(
+            _http, "/qwenvl/chat", {
+                "backend": str(inputs.get("backend") or "gguf"),
+                "model": str(inputs.get("model") or ""),
+                "messages": inputs.get("messages") or [],
+                "options": inputs.get("options") or {},
+                "images": inputs.get("images") or [],
+                "video": inputs.get("video") or [],
+                "directives": inputs.get("directives") or {},
+            }, 600))
     # Any real workload needs ComfyUI — wait for the background boot first.
     await _ensure_comfy()
     _prune_volume_outputs()
