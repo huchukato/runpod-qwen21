@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.8
+
+handler: `chat` op now forwards `graph` (workflow snapshot) to `/qwenvl/chat` — the route requires it; defaults to an empty node list so graph-less callers (ForgeHub Prompt Assist, `review_output`) work.
+
 ## v1.1.7
 
 handler: new `chat` op — forwards Prompt Assist chat requests to the in-worker ComfyUI's `/qwenvl/chat` route (QwenVL-Mod, Heretic Forge GGUF + mmproj on the volume). Lets ForgeHub use our own VL model as the Prompt Assist backend — sees reference images, uncensored, no external LLM key.
