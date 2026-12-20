@@ -36,6 +36,10 @@ DEPRECATED="${DEPRECATED:-$SCRIPT_DIR/models-deprecated.txt}"
 if [ -f "$DEPRECATED" ]; then
     while IFS=$'\t' read -r sub name; do
         case "$sub" in ''|\#*) continue;; esac
+        if grep -qF "$sub"$'\t'"$name"$'\t' "$MANIFEST"; then
+            echo "populate: gc skip $sub/$name (still in manifest)"
+            continue
+        fi
         dest="$M/$sub/$name"
         if [ -f "$dest" ]; then
             sz=$(du -h "$dest" | awk '{print $1}')

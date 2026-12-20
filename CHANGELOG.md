@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.6
+
+populate: `mmproj-BF16.gguf` sat in both the manifest and the deprecated list — every cold boot GC deleted it then populate re-downloaded it. Removed from deprecated; the GC now also skips any entry still present in the manifest so the collision can't recur.
+
 ## v1.1.5
 
 Node pack cache-bust (same stale-`dl` layer issue as mmh3 — the image shipped a pre-Heretic-Forge catalog, rejecting `GGUF: qwen35-9b-heretic-forge-Q6_K.gguf` at prompt validation). Worker boot now logs every custom_nodes commit.
