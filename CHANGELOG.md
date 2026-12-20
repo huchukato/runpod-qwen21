@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.9
+
+handler: new `complete` op — proxies the ComfyUI `/qwenvl/complete` route (QwenVL-Mod), a plain system+prompt completion lane for ForgeHub Prompt Assist / `review_output`. Distinct from `chat`, which keeps the ComfyUI copilot protocol.
+
 ## v1.1.8
 
 handler: `chat` op now forwards `graph` (workflow snapshot) to `/qwenvl/chat` — the route requires it; defaults to an empty node list so graph-less callers (ForgeHub Prompt Assist, `review_output`) work.

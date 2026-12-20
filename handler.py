@@ -953,6 +953,20 @@ async def handler(job):
                 "directives": inputs.get("directives") or {},
                 "graph": inputs.get("graph") or {"nodes": []},
             }, 600))
+    if op == "complete":
+        # /qwenvl/complete is the mod's plain completion lane (system + prompt),
+        # served by the same ComfyUI QwenVL-Mod — it must be up.
+        await _ensure_comfy()
+        return json.loads(await asyncio.to_thread(
+            _http, "/qwenvl/complete", {
+                "backend": str(inputs.get("backend") or "gguf"),
+                "model": str(inputs.get("model") or ""),
+                "prompt": str(inputs.get("prompt") or ""),
+                "system": str(inputs.get("system") or ""),
+                "options": inputs.get("options") or {},
+                "images": inputs.get("images") or [],
+                "video": inputs.get("video") or [],
+            }, 600))
     # Any real workload needs ComfyUI — wait for the background boot first.
     await _ensure_comfy()
     _prune_volume_outputs()
