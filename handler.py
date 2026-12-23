@@ -562,14 +562,66 @@ def _interrupt_prompt(prompt_id):
             print(f"[handler] {path} failed during cancel: {exc}", flush=True)
 
 
-async def _queue_and_wait(prompt):
+
+async def _watch_progress(job, client_id, prompt, ctx):
+    """ComfyUI ws → RunPod progress updates: per-node step % folded into
+    graph-wide progress (executed nodes / total nodes), forwarded to the job
+    status as {pct, stage, step, of, done, total}. Dies quietly if the ws
+    can't connect — execution itself is unaffected."""
+    import aiohttp
+    ws_url = COMFY_URL.replace("http", "ws", 1) + f"/ws?clientId={client_id}"
+    total = len(prompt)
+    node_class = {nid: n.get("class_type", "") for nid, n in prompt.items()}
+    done, stage, step, of, last = 0, "", 0, 0, 0.0
+    try:
+        async with aiohttp.ClientSession() as sess:
+            async with sess.ws_connect(ws_url, heartbeat=30) as ws:
+                async for msg in ws:
+                    if msg.type != aiohttp.WSMsgType.TEXT:
+                        continue
+                    try:
+                        ev = json.loads(msg.data)
+                    except ValueError:
+                        continue
+                    data = ev.get("data") or {}
+                    if data.get("prompt_id") != ctx.get("prompt_id"):
+                        continue
+                    et = ev.get("type")
+                    if et == "executing":
+                        stage = node_class.get(data.get("node"), "")
+                    elif et == "executed":
+                        done += 1
+                    elif et == "execution_cached":
+                        done += len(data.get("nodes") or [])
+                    elif et == "progress":
+                        step, of = data.get("value") or 0, data.get("max") or 0
+                    else:
+                        continue
+                    now = time.time()
+                    if now - last < 0.5:
+                        continue
+                    last = now
+                    frac = step / of if of else 0
+                    runpod.serverless.progress_update(job, {
+                        "pct": round(min((done + frac) / total * 100, 99.9), 1),
+                        "stage": stage, "step": step, "of": of,
+                        "done": done, "total": total})
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        print(f"[handler] progress watcher ended: {exc}", flush=True)
+
+
+async def _queue_and_wait(prompt, job):
     # Async + awaited sleeps: the runpod SDK stops a job by cancelling its
     # task, so the CancelledError can only be delivered at an await — a sync
     # handler would freeze the event loop and never see the stop signal.
     client_id = uuid.uuid4().hex
+    ctx = {"prompt_id": None}
+    watcher = asyncio.ensure_future(_watch_progress(job, client_id, prompt, ctx))
     resp = json.loads(await asyncio.to_thread(
         _http, "/prompt", {"prompt": prompt, "client_id": client_id}, 60))
-    prompt_id = resp["prompt_id"]
+    ctx["prompt_id"] = prompt_id = resp["prompt_id"]
     deadline = time.time() + JOB_TIMEOUT_S
     try:
         while time.time() < deadline:
@@ -586,6 +638,8 @@ async def _queue_and_wait(prompt):
         # completes and ComfyUI gets interrupted.
         await asyncio.to_thread(_interrupt_prompt, prompt_id)
         raise
+    finally:
+        watcher.cancel()
     raise TimeoutError(f"prompt {prompt_id} exceeded {JOB_TIMEOUT_S}s")
 
 
@@ -986,7 +1040,7 @@ async def handler(job):
     started = time.time()
     comfy_log = Path("/workspace/comfy.log")
     log_mark = comfy_log.stat().st_size if comfy_log.is_file() else 0
-    history = await _queue_and_wait(prompt)
+    history = await _queue_and_wait(prompt, job)
     print(f"[handler] comfy execution took {time.time() - started:.1f}s", flush=True)
     inline_used = [0]
     outputs, texts = await asyncio.to_thread(_collect_outputs, history, prompt, job, inline_used)

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.10
+
+handler: live execution progress — `_watch_progress` opens a ComfyUI `/ws` channel alongside each job and forwards node/step progress to `runpod.serverless.progress_update` as {pct, stage, step, of, done, total}. Job status polls now carry a real percent (graph nodes done + current node progress), so ForgeHub can show an actual progress bar instead of a shimmer.
+
 ## v1.1.9
 
 handler: new `complete` op — proxies the ComfyUI `/qwenvl/complete` route (QwenVL-Mod), a plain system+prompt completion lane for ForgeHub Prompt Assist / `review_output`. Distinct from `chat`, which keeps the ComfyUI copilot protocol.
