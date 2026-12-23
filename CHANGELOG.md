@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.11
+
+Dockerfile: added `Koishi-Star/Euler-Smea-Dyn-Sampler` to baked custom nodes — registers `euler_dy`, `euler_smea_dy` and `sample_Kohaku_LoNyu_Yog` in ComfyUI's `SAMPLER_NAMES`, so the Pony workflow can offer the Dyn/SMEA samplers in its sampler select. No handler changes needed.
+
+
 ## v1.1.10
 
 handler: live execution progress — `_watch_progress` opens a ComfyUI `/ws` channel alongside each job and forwards node/step progress to `runpod.serverless.progress_update` as {pct, stage, step, of, done, total}. Job status polls now carry a real percent (graph nodes done + current node progress), so ForgeHub can show an actual progress bar instead of a shimmer.

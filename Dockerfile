@@ -34,6 +34,7 @@ RUN echo "nodes bust: ${NODES_BUST}" && dl() { \
     dl huchukato ComfyUI-TagForge v2.3.0 ComfyUI-TagForge && \
     dl pixaroma ComfyUI-Pixaroma main ComfyUI-Pixaroma && \
     dl kijai ComfyUI-KJNodes main ComfyUI-KJNodes && \
+    dl Koishi-Star Euler-Smea-Dyn-Sampler main Euler-Smea-Dyn-Sampler && \
     dl yolain ComfyUI-Easy-Use main ComfyUI-Easy-Use && \
     dl ltdrdata ComfyUI-Impact-Pack Main ComfyUI-Impact-Pack && \
     dl ltdrdata ComfyUI-Impact-Subpack main ComfyUI-Impact-Subpack && \
