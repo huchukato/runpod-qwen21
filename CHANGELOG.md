@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.12
+
+Dockerfile: TagForge pin bumped v2.3.0 -> v2.5.9 — the WildcardProcessor Pony negative preset in worker-side jobs now carries the full anti-signature set (`watermark, artist name, signature`), plus the wildcard sub-selection and node-resize fixes.
+
+
 ## v1.1.11
 
 Dockerfile: added `Koishi-Star/Euler-Smea-Dyn-Sampler` to baked custom nodes — registers `euler_dy`, `euler_smea_dy` and `sample_Kohaku_LoNyu_Yog` in ComfyUI's `SAMPLER_NAMES`, so the Pony workflow can offer the Dyn/SMEA samplers in its sampler select. No handler changes needed.
