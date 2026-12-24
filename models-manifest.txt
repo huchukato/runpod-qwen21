@@ -13,9 +13,9 @@ vae	qwen_image_2.1_vae_bf16.safetensors	https://huggingface.co/Comfy-Org/Qwen-Im
 # ── Elusarcas detail-enhancer LoRA ──
 loras	elusarcas-qwen2-1-detailer-v1.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/qwen/elusarcas-qwen2-1-detailer-v1.safetensors
 # ══ Pony / Illustrious checkpoints ══
-checkpoints	ilustmix_v111.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/illustrious/ilustmix_v111.safetensors
-checkpoints	pimpmypony_pmpIncaseStyle.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpIncaseStyle.safetensors
+checkpoints	pimpmypony_pmpReforged.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpReforged.safetensors
 # ── Extra checkpoints kept off the auto-download (slim image for new users; fetch via the checkpoint panel or HF links) ──
+# checkpoints	pimpmypony_pmpIncaseStyle.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpIncaseStyle.safetensors
 # checkpoints	pimpmypony_pmpRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpRealAnime.safetensors
 # checkpoints	pony_realism_stable_yogi_illustrious_v55.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pony/realism_stable_yogi_illustrious_v55.safetensors
 # checkpoints	pimpmypony_pmpSemiRealAnime.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpSemiRealAnime.safetensors

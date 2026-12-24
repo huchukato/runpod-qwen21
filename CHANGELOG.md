@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.15
+
+Baked checkpoint lineup is now just `pimpmypony_pmpReforged.safetensors`: `ilustmix_v111` dropped (third-party model, no longer baked or re-downloaded on boot) and `pmpIncaseStyle`/`pmpRealAnime` moved to the commented extras — fetch them on demand from the ForgeHub checkpoint panel.
+
 ## v1.1.14
 
 Live preview: binary ws frames (ComfyUI's default TAESD previews) stream to the job status as throttled `preview` objects (keep-latest, 1/s, inline ≤512KB else S3 offload) — ForgeHub's job card shows the image while it generates. Shared `v2_patch.py` also carries the ModelPreviewOverrideKJ injector (unused here — image workers use the default previews).
