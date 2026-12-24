@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.14
+
+Live preview: binary ws frames (ComfyUI's default TAESD previews) stream to the job status as throttled `preview` objects (keep-latest, 1/s, inline ≤512KB else S3 offload) — ForgeHub's job card shows the image while it generates. Shared `v2_patch.py` also carries the ModelPreviewOverrideKJ injector (unused here — image workers use the default previews).
+
 ## v1.1.13
 
 V2 media patching (ported from IVIAI, credited to Marcos Monteiro): `v2_patch.py` adds explicit `media_targets` bindings (`{"images": ["<node_id>:<widget>"]}` — uploads patch the declared nodes instead of walking LoadImage nodes in id order), `{{media:images[i]}}/{{media:video}}/{{media:audio}}` placeholders inside any string widget, unfed-loader pruning (empty-value always; opt-in `prune_unfed_loaders` for job-fed graphs), `%date:` token expansion, and a `/object_info` preflight that fails the job with a clean message when the graph references missing custom nodes or model files. Legacy sequential assignment stays the default — old jobs are unaffected.

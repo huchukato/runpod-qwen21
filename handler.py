@@ -571,11 +571,12 @@ def _interrupt_prompt(prompt_id):
 
 
 
-async def _watch_progress(job, client_id, prompt, ctx):
+async def _watch_progress(job, client_id, prompt, ctx, reporter=None):
     """ComfyUI ws → RunPod progress updates: per-node step % folded into
     graph-wide progress (executed nodes / total nodes), forwarded to the job
-    status as {pct, stage, step, of, done, total}. Dies quietly if the ws
-    can't connect — execution itself is unaffected."""
+    status as {pct, stage, step, of, done, total}. Binary ws frames (ComfyUI's
+    default TAESD previews) feed the live-preview reporter when present.
+    Dies quietly if the ws can't connect — execution itself is unaffected."""
     import aiohttp
     ws_url = COMFY_URL.replace("http", "ws", 1) + f"/ws?clientId={client_id}"
     total = len(prompt)
@@ -585,6 +586,16 @@ async def _watch_progress(job, client_id, prompt, ctx):
         async with aiohttp.ClientSession() as sess:
             async with sess.ws_connect(ws_url, heartbeat=30) as ws:
                 async for msg in ws:
+                    if msg.type == aiohttp.WSMsgType.BINARY:
+                        if reporter is not None:
+                            parsed = v2.parse_comfy_binary_preview(msg.data)
+                            if parsed is not None:
+                                data, mime, media = parsed
+                                reporter.submit(data, mime_type=mime, media_type=media,
+                                                meta={"stage": stage or "sampling",
+                                                      "step": step or None, "of": of or None,
+                                                      "message": "Preview"})
+                        continue
                     if msg.type != aiohttp.WSMsgType.TEXT:
                         continue
                     try:
@@ -626,7 +637,10 @@ async def _queue_and_wait(prompt, job):
     # handler would freeze the event loop and never see the stop signal.
     client_id = uuid.uuid4().hex
     ctx = {"prompt_id": None}
-    watcher = asyncio.ensure_future(_watch_progress(job, client_id, prompt, ctx))
+    reporter = v2.PreviewReporter(
+        lambda payload, force=False: runpod.serverless.progress_update(job, payload),
+        lambda filename, data: _emit_file(filename, data, job, [0]))
+    watcher = asyncio.ensure_future(_watch_progress(job, client_id, prompt, ctx, reporter))
     resp = json.loads(await asyncio.to_thread(
         _http, "/prompt", {"prompt": prompt, "client_id": client_id}, 60))
     ctx["prompt_id"] = prompt_id = resp["prompt_id"]
