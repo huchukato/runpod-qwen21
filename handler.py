@@ -34,6 +34,8 @@ from pathlib import Path
 
 import runpod
 
+import v2_patch as v2
+
 COMFY_DIR = os.environ.get("COMFYUI_DIR", "/workspace/runpod-slim/ComfyUI")
 COMFY_URL = "http://127.0.0.1:8188"
 WORKFLOWS_DIR = Path(os.environ.get("WORKFLOWS_DIR", "/opt/workflows"))
@@ -223,6 +225,9 @@ def _patch(prompt, job):
     video_name = None
     if job.get("video"):
         video_name = _upload(f"{base}.mp4", _media_bytes(job["video"]))
+    # V2: explicit media_targets bind uploads to exact nodes; the sequential
+    # loop below only covers the kinds left unbound (legacy jobs: none bound).
+    bound_kinds = v2.apply_media_targets(prompt, job.get("media_targets"), images, video_name, None)
 
     def _find_file(kind, needle):
         """Locate a model file under the volume + local model dirs."""
@@ -243,7 +248,7 @@ def _patch(prompt, job):
         inp = node.get("inputs", {})
 
         if "LoadImage" in ct:
-            if img_idx < len(images):
+            if "images" not in bound_kinds and img_idx < len(images):
                 inp["image"] = images[img_idx]
                 if "LoadImageMiniState" in inp:
                     inp["LoadImageMiniState"] = images[img_idx]
@@ -255,7 +260,7 @@ def _patch(prompt, job):
                     except Exception:
                         inp.pop("LoadImagePixState", None)
                 img_idx += 1
-        elif "LoadVideo" in ct and video_name:
+        elif "LoadVideo" in ct and video_name and "video" not in bound_kinds:
             inp["video"] = video_name
         if job.get("prompt") and "prompt" in inp and not isinstance(inp["prompt"], list):
             inp["prompt"] = job["prompt"]
@@ -529,7 +534,10 @@ def _patch(prompt, job):
         for skey in ("seed", "noise_seed"):
             if isinstance(inp.get(skey), int) and not isinstance(inp.get(skey), bool):
                 inp[skey] = node_seed
-    return prompt
+    v2.replace_media_placeholders(prompt, images, video_name, None)
+    v2.prune_unfed_loaders(prompt, images, video_name, None,
+                           aggressive=bool(job.get("prune_unfed_loaders")))
+    return v2.expand_date_tokens(prompt)
 
 
 def _apply_node_params(prompt, params):
@@ -1036,6 +1044,9 @@ async def handler(job):
     prompt = _apply_node_params(prompt, inputs.get("params"))
     prompt = _inject_loras(prompt, inputs.get("loras"))
     prompt = _swap_checkpoint(prompt, inputs.get("checkpoint"))
+    # V2 preflight: fail fast on missing custom nodes / model files before the
+    # prompt is queued (skipped quietly when /object_info is unreachable).
+    v2.preflight_or_log(prompt, _http)
     print(f"[handler] queuing prompt ({len(prompt)} nodes)", flush=True)
     started = time.time()
     comfy_log = Path("/workspace/comfy.log")

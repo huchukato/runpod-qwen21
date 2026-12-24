@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.13
+
+V2 media patching (ported from IVIAI, credited to Marcos Monteiro): `v2_patch.py` adds explicit `media_targets` bindings (`{"images": ["<node_id>:<widget>"]}` — uploads patch the declared nodes instead of walking LoadImage nodes in id order), `{{media:images[i]}}/{{media:video}}/{{media:audio}}` placeholders inside any string widget, unfed-loader pruning (empty-value always; opt-in `prune_unfed_loaders` for job-fed graphs), `%date:` token expansion, and a `/object_info` preflight that fails the job with a clean message when the graph references missing custom nodes or model files. Legacy sequential assignment stays the default — old jobs are unaffected.
+
 ## v1.1.12
 
 Dockerfile: TagForge pin bumped v2.3.0 -> v2.5.9 — the WildcardProcessor Pony negative preset in worker-side jobs now carries the full anti-signature set (`watermark, artist name, signature`), plus the wildcard sub-selection and node-resize fixes.
