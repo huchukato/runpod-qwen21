@@ -32,6 +32,7 @@ RUN echo "nodes bust: ${NODES_BUST}" && dl() { \
     dl rgthree rgthree-comfy main rgthree-comfy && \
     dl huchukato ComfyUI-QwenVL-Mod main ComfyUI-QwenVL-Mod && \
     dl huchukato ComfyUI-TagForge v2.5.9 ComfyUI-TagForge && \
+    dl huchukato ComfyUI-ForgePack main ComfyUI-ForgePack && \
     dl pixaroma ComfyUI-Pixaroma main ComfyUI-Pixaroma && \
     dl kijai ComfyUI-KJNodes main ComfyUI-KJNodes && \
     dl Koishi-Star Euler-Smea-Dyn-Sampler main Euler-Smea-Dyn-Sampler && \

@@ -5,3 +5,5 @@
 diffusion_models	qwen-image-2.1-stdit-R0300-INT8-ComRol-comfy.safetensors
 diffusion_models	qwen_image_2.1_int8_convrot.safetensors
 LLM/GGUF	Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf
+ultralytics/bbox	face_yolov8m.pt
+sams	sam_vit_b_01ec64.pth

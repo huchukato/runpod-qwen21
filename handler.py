@@ -534,6 +534,26 @@ def _patch(prompt, job):
         for skey in ("seed", "noise_seed"):
             if isinstance(inp.get(skey), int) and not isinstance(inp.get(skey), bool):
                 inp[skey] = node_seed
+    # bypass_nodes (meta bypass_groups → enable_<group>=off): drop the nodes and
+    # rewire each consumer to the bypassed node's same-index link input —
+    # ForgeHiRes/ForgeDetailer pass image/pipe straight through, so the chain
+    # stays connected when a stage is toggled off.
+    removed = {str(nid): prompt.pop(str(nid))
+               for nid in (job.get("bypass_nodes") or []) if str(nid) in prompt}
+    if removed:
+        def _src(ref, depth=0):
+            node = removed.get(str(ref[0]))
+            if node is None or depth > 8:
+                return ref
+            links = [v for v in node.get("inputs", {}).values() if isinstance(v, list)]
+            if not links:
+                return ref
+            idx = ref[1] if len(ref) > 1 and isinstance(ref[1], int) else 0
+            return _src(links[min(idx, len(links) - 1)], depth + 1)
+        for node in prompt.values():
+            for k, ref in node.get("inputs", {}).items():
+                if isinstance(ref, list) and ref and str(ref[0]) in removed:
+                    node["inputs"][k] = _src(ref)
     v2.replace_media_placeholders(prompt, images, video_name, None)
     v2.prune_unfed_loaders(prompt, images, video_name, None,
                            aggressive=bool(job.get("prune_unfed_loaders")))
