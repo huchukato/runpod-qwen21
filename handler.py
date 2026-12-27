@@ -773,7 +773,7 @@ def _collect_outputs(history_entry, prompt, job, inline_used):
             continue
         for t in node_out.get("text", []) or []:  # ShowText nodes → prompt trace
             src_ct = (prompt or {}).get(str(src[0]), {}).get("class_type", "")
-            label = "Wildcards expanded" if "Wildcard" in src_ct else "Final prompt (QwenVL)"
+            label = "Wildcards expanded" if "Wildcard" in src_ct else "Qwen Forge Prompt"
             texts[label] = t if isinstance(t, str) else str(t)
     return out, texts
 

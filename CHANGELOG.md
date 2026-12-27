@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.1
+
+- Prompt-trace label renamed to "Qwen Forge Prompt" (was "Final prompt (QwenVL)")
+
 ## v1.2.0
 
 Pony recipe migrated to Forge nodes: ComfyUI-ForgePack baked in the image, ForgeDetailer's SAM3 detector (`sam3.1_multiplex_fp16.safetensors` in models/checkpoints) added to the manifest while the Easy-Use/Impact detector models (yolov8m + sam_vit_b) move to models-deprecated for volume GC. `handler.py` now consumes `bypass_nodes` — ForgeHub's enable_<group>=off physically removes the stage (ForgeHiRes/ForgeDetailer) and rewires consumers to the same-index link input, so the hires/facedet toggles finally take effect on serverless jobs.
