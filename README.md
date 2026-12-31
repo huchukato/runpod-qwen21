@@ -5,7 +5,7 @@
 [![Runpod](https://api.runpod.io/badge/huchukato/runpod-qwen21)](https://get.runpod.io/huchukato-wrk-qwen21?sid1=github)
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
 
-A production-ready [Runpod Serverless](https://docs.runpod.io/serverless/overview) worker running **Qwen Image 2.1** and **Krea 2** (official Comfy-Org INT8 ConvRot) on ComfyUI — text-to-image and image editing with wildcard prompt expansion, an uncensored Qwen3-VL prompt enhancer, and Pony/Illustrious checkpoint workflows.
+A production-ready [Runpod Serverless](https://docs.runpod.io/serverless/overview) worker running **Qwen Image 2.1**, **Krea 2** (official Comfy-Org INT8 ConvRot) and **Anima Base** on ComfyUI — text-to-image and image editing with wildcard prompt expansion, an uncensored Qwen3-VL prompt enhancer, and Pony/Illustrious/Anima workflows.
 
 Built for [ForgeHub](https://github.com/huchukato/ForgeHub), a desktop + self-hosted frontend that drives these workflows — but the endpoint speaks plain Runpod API, so anything can call it.
 
@@ -21,14 +21,15 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 | --- | --- |
 | `QwenImage21-Turbo-T2I-Wildcards.json` | Text-to-image, wildcard expansion + QwenVL prompt enhancer, detail LoRA |
 | `QwenImage21-Turbo-Edit-Wildcards.json` | Instruction-based image editing (1–2 reference images) — enhancer presets: `QWEN › Storyboard` (storyboard stills from a character sheet) / `QWEN › Edit` |
-| `PimpMyPony-HiResFix-FaceDet.json` | Pony/Illustrious txt2img — wildcards + TagForge, the visual resolution picker (PonyXL buckets), hires fix + face detailer in bypassable groups |
+| `PimpMyPony-HiResFix-Detailer.json` | Pony/Illustrious txt2img — wildcards + TagForge, the visual resolution picker (PonyXL buckets), hires fix + face detailer in bypassable groups |
+| `PimpMyAnima-HiResFix-Detailer.json` | Anima Base txt2img — Forge nodes (UNET + Qwen3-0.6B TE + Wan VAE), hires fix + face detailer in bypassable groups, diffusion-model + LoRA pickers |
 | `Krea2-Turbo-T2I.json` | Krea 2 Turbo text-to-image — QwenVL enhancer (`KREA › Txt2img`) + optional refine pass |
 | `Krea2-Turbo-Edit.json` | Krea 2 instruction edit (1–2 refs: scene + subject) — baked v2 edit LoRA toggle + strength, `KREA › Edit` enhancer, grounded encode resolution |
 
 ## Requirements
 
 - **GPU**: 48GB class (`ADA_48_PRO` pool — e.g. RTX 6000 Ada / L40S)
-- **Network volume**: ≥80GB attached to the endpoint at `/runpod-volume`. On first boot every worker auto-downloads missing models from `models-manifest.txt` (~67GB — the first cold start takes a while; subsequent workers reuse the volume). Disable with `VOLUME_AUTOPOPULATE=false` if you manage the volume yourself.
+- **Network volume**: ≥80GB attached to the endpoint at `/runpod-volume`. On first boot every worker auto-downloads missing models from `models-manifest.txt` (~73GB — the first cold start takes a while; subsequent workers reuse the volume). Disable with `VOLUME_AUTOPOPULATE=false` if you manage the volume yourself.
 - **CUDA**: 13.0+ hosts (image is CUDA 13.0)
 - **Max workers = 1**: cold start is heavy (model loads after boot), so one warm worker with jobs queued beats N cold workers — Runpod's deploy default is 3, lower it after deploy (endpoint → Edit).
 
@@ -45,6 +46,8 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 | `krea2_turbo_int8_convrot.safetensors` + `qwen_image_vae.safetensors` | [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) |
 | `qwen3-vl-4b-heretic_int8.safetensors` (Krea text encoder) | [DreamFast/Qwen3-VL-4b-Heretic-ComfyUI](https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI) |
 | `krea2_identity_edit_v2` + `krea2_general_edit_v2.safetensors` | [conradlocke/krea2-identity-edit](https://huggingface.co/conradlocke/krea2-identity-edit) |
+| `anima-base-v1.0.safetensors` + `qwen_3_06b_base.safetensors` | [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) |
+| `pimpmyanima_v2.safetensors` (Anima LoRA) | [huchukato/garage](https://huggingface.co/huchukato/garage) |
 
 ## Job input
 
@@ -65,6 +68,7 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 - `images` — URLs or base64, mapped to `LoadImage` nodes in id order
 - `image_size` — the picked size drives the Qwen workflows' canvas and the Pony loader's SDXL bucket + latent
 - `seed`, `params` (`{"node:widget": value}` overrides), `vl_preset`, `enhance`, `model` (`turbo`/`uncensored`; legacy `standard` aliases to uncensored — patches the UNETLoader's `unet_name`)
+- `diffusion_model` — rewrites every `unet_name` in the graph (diffusion-model picker, e.g. Anima); `dm_list` / `dm_delete` / `dm_download` ops manage `models/diffusion_models` + `models/unet`
 - Krea recipes: `edit_lora` (toggle the baked edit LoRA), `edit_lora_strength`, `grounding_px` (grounded-encode resolution)
 - `"action": "health"` — returns `{"status": "ok", "workflows": […], "volume_mounted": bool}` without running a generation
 
