@@ -31,7 +31,7 @@ RUN echo "nodes bust: ${NODES_BUST}" && dl() { \
     cd /opt/comfyui-baked/custom_nodes && \
     dl rgthree rgthree-comfy main rgthree-comfy && \
     dl huchukato ComfyUI-QwenVL-Mod main ComfyUI-QwenVL-Mod && \
-    dl huchukato ComfyUI-TagForge v2.5.20 ComfyUI-TagForge && \
+    dl huchukato ComfyUI-TagForge main ComfyUI-TagForge && \
     dl huchukato ComfyUI-ForgePack main ComfyUI-ForgePack && \
     dl pixaroma ComfyUI-Pixaroma main ComfyUI-Pixaroma && \
     dl kijai ComfyUI-KJNodes main ComfyUI-KJNodes && \
