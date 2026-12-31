@@ -29,16 +29,11 @@ RUN echo "nodes bust: ${NODES_BUST}" && dl() { \
     git clone --depth 1 --branch "$branch" "https://github.com/$user/$repo.git" "/opt/comfyui-baked/custom_nodes/$dir"; \
   } && \
     cd /opt/comfyui-baked/custom_nodes && \
-    dl rgthree rgthree-comfy main rgthree-comfy && \
     dl huchukato ComfyUI-QwenVL-Mod main ComfyUI-QwenVL-Mod && \
     dl huchukato ComfyUI-TagForge main ComfyUI-TagForge && \
     dl huchukato ComfyUI-ForgePack main ComfyUI-ForgePack && \
     dl pixaroma ComfyUI-Pixaroma main ComfyUI-Pixaroma && \
-    dl kijai ComfyUI-KJNodes main ComfyUI-KJNodes && \
     dl Koishi-Star Euler-Smea-Dyn-Sampler main Euler-Smea-Dyn-Sampler && \
-    dl yolain ComfyUI-Easy-Use main ComfyUI-Easy-Use && \
-    dl ltdrdata ComfyUI-Impact-Pack Main ComfyUI-Impact-Pack && \
-    dl ltdrdata ComfyUI-Impact-Subpack main ComfyUI-Impact-Subpack && \
     dl huchukato ComfyUI-HuggingFace main ComfyUI-HuggingFace && \
     dl lbouaraba comfyui-krea2edit main comfyui-krea2edit
 

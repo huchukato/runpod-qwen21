@@ -74,7 +74,7 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 
 ## Custom nodes baked in
 
-`ComfyUI-QwenVL-Mod` · `ComfyUI-TagForge` (wildcards) · `ComfyUI-ForgePack` (ForgeDetailer/ForgeHiRes for the Pony recipe) · `ComfyUI-Pixaroma` · `comfyui-krea2edit` · `ComfyUI-KJNodes` · `rgthree-comfy` · `ComfyUI-Easy-Use` · `ComfyUI-Impact-Pack` · `ComfyUI-Impact-Subpack`
+`ComfyUI-QwenVL-Mod` · `ComfyUI-TagForge` (wildcards) · `ComfyUI-ForgePack` (ForgeDetailer/ForgeHiRes for the Pony/Anima recipes) · `ComfyUI-Pixaroma` · `ComfyUI-HuggingFace` (powers the `/api/huggingface/*` download ops behind ForgeHub's checkpoint/diffusion-model panels) · `Euler-Smea-Dyn-Sampler` (extra samplers for the Pony recipe) · `comfyui-krea2edit`
 
 ## Companion stack
 
