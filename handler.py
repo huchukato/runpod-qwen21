@@ -907,6 +907,76 @@ def _swap_checkpoint(prompt, ckpt):
     return prompt
 
 
+# ── Diffusion-model management ops (bypass the ComfyUI queue) ────────────────
+# Same pattern as the checkpoint box above, for UNETLoader-style workflows
+# (Anima recipe): list/download/delete on the volume, inputs.diffusion_model
+# rewrites every unet_name.
+DM_DIRS = ("/runpod-volume/models/diffusion_models", "/runpod-volume/models/unet")
+DM_SAVE_DIR = "/runpod-volume/models/diffusion_models"
+
+
+def _dm_list():
+    out, seen = [], set()
+    for d in DM_DIRS:
+        if os.path.isdir(d):
+            for name in sorted(os.listdir(d)):
+                p = os.path.join(d, name)
+                if os.path.isfile(p) and name not in seen:
+                    seen.add(name)
+                    st = os.stat(p)
+                    out.append({"name": name, "size": st.st_size, "mtime": int(st.st_mtime)})
+    return out
+
+
+def _dm_delete(inputs):
+    name = os.path.basename(str(inputs.get("name") or ""))
+    if not name:
+        raise RuntimeError("missing diffusion model name")
+    for d in DM_DIRS:
+        target = os.path.join(d, name)
+        if os.path.isfile(target):
+            os.remove(target)
+            return {"deleted": name}
+    return {"deleted": name, "already_gone": True}
+
+
+def _dm_download(inputs):
+    url = (inputs.get("url") or "").strip()
+    if not url:
+        raise RuntimeError("dm_download: missing 'url'")
+    payload = {"model_url_or_id": url, "model_type": "diffusion_models",
+               "save_root": DM_SAVE_DIR, "num_connections": 8}
+    if inputs.get("filename"):
+        payload["custom_filename"] = inputs["filename"]
+    res = json.loads(_http("/api/huggingface/download", payload, timeout=60))
+    dl_id = res.get("download_id")
+    if not dl_id:
+        raise RuntimeError(f"download rejected: {res}")
+    deadline = time.time() + float(inputs.get("timeout", 480))
+    while time.time() < deadline:
+        time.sleep(3)
+        st = json.loads(_http("/api/huggingface/status", timeout=30))
+        for it in st.get("history", []):
+            if it.get("id") != dl_id:
+                continue
+            if it.get("status") == "completed":
+                return {"status": "completed", "id": dl_id}
+            raise RuntimeError(f"download {it.get('status')}: {it.get('error')}")
+    raise RuntimeError("download timed out")
+
+
+def _swap_diffusion_model(prompt, dm):
+    # inputs.diffusion_model = unet filename on the volume → rewrite every
+    # unet_name (all UNETLoader-style loaders share the input).
+    if not dm:
+        return prompt
+    for n in prompt.values():
+        inp = n.get("inputs")
+        if isinstance(inp, dict) and "unet_name" in inp:
+            inp["unet_name"] = dm
+    return prompt
+
+
 # ── LoRA chain injection ──────────────────────────────────────────────────────
 # inputs.loras = [{name, weight}] → insert a LoraLoader (or LoraLoaderModelOnly
 # when no CLIP chain exists) right after the model/clip loaders, rewiring the
@@ -1035,6 +1105,13 @@ async def handler(job):
     if op == "ckpt_download":
         await _ensure_comfy()
         return await asyncio.to_thread(_ckpt_download, inputs)
+    if op == "dm_list":
+        return {"diffusion_models": _dm_list()}
+    if op == "dm_delete":
+        return _dm_delete(inputs)
+    if op == "dm_download":
+        await _ensure_comfy()
+        return await asyncio.to_thread(_dm_download, inputs)
     if op == "chat":
         # /qwenvl/chat is served by ComfyUI's QwenVL-Mod — it must be up.
         await _ensure_comfy()
@@ -1078,6 +1155,7 @@ async def handler(job):
     prompt = _apply_node_params(prompt, inputs.get("params"))
     prompt = _inject_loras(prompt, inputs.get("loras"))
     prompt = _swap_checkpoint(prompt, inputs.get("checkpoint"))
+    prompt = _swap_diffusion_model(prompt, inputs.get("diffusion_model"))
     # V2 preflight: fail fast on missing custom nodes / model files before the
     # prompt is queued (skipped quietly when /object_info is unreachable).
     v2.preflight_or_log(prompt, _http)

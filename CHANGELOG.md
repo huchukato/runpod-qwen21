@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0
+
+Anima Base recipe support: `models-manifest.txt` gains the Anima stack (`anima-base-v1.0.safetensors` + `qwen_3_06b_base.safetensors` + `pimpmyanima_v2.safetensors`; the Qwen-Image v1 VAE is already pulled by the Krea block). `handler.py` gains the `dm_list`/`dm_delete`/`dm_download` management ops and the `inputs.diffusion_model` swap — ported from runpod-minimax-h3 — so ForgeHub's diffusion-model box can list/download/pick `unet_name` files on `models/diffusion_models`.
+
 ## v1.2.1
 
 - Prompt-trace label renamed to "Qwen Forge Prompt" (was "Final prompt (QwenVL)")

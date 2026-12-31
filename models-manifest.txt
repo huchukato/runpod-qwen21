@@ -1,4 +1,4 @@
-# Model manifest for the Qwen Image 2.1 + Pony/Illustrious serverless stack.
+# Model manifest for the Qwen Image 2.1 + Pony/Illustrious + Anima serverless stack.
 # Format (tab-separated): <models subdir>	<filename>	<URL>
 # Consumed by populate-volume.sh (pods/temp workers) and the serverless
 # entrypoint auto-provisioning. Keep in sync — don't edit the dl() lists.
@@ -36,3 +36,11 @@ vae	qwen_image_vae.safetensors	https://huggingface.co/Comfy-Org/Krea-2/resolve/m
 # ── conradlocke edit LoRAs (V2: identity restage + instruction edit) ──
 loras	krea2_identity_edit_v2.safetensors	https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v2.safetensors
 loras	krea2_general_edit_v2.safetensors	https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_general_edit_v2.safetensors
+# ══ Anima Base stack (PimpMyAnima Forge workflow) ══
+# ── DiT: anima-base-v1.0 (Qwen-Image architecture, Wan21 latent) ──
+diffusion_models	anima-base-v1.0.safetensors	https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors
+# ── Text encoder: Qwen3-0.6B base ──
+text_encoders	qwen_3_06b_base.safetensors	https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors
+# ── VAE: shared — qwen_image_vae.safetensors already in the Krea block above ──
+# ── PimpMyAnima LoRA ──
+loras	pimpmyanima_v2.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/anima/pimpmyanima_v2.safetensors
