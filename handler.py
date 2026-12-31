@@ -766,7 +766,7 @@ def _collect_outputs(history_entry, prompt, job, inline_used):
         for key in ("images", "gifs", "videos"):
             for item in node_out.get(key, []) or []:
                 params = f"filename={item['filename']}&subfolder={item.get('subfolder','')}&type={item.get('type','output')}"
-                data = _http(f"/view?{params}", timeout=300)
+                data = _http(f"/api/view?{params}", timeout=300)
                 out.append(_emit_file(item["filename"], data, job, inline_used))
         src = (prompt or {}).get(node_id, {}).get("inputs", {}).get("source")
         if not isinstance(src, list):  # only ShowText-style nodes carry live text

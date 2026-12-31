@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.2
+
+- `/api/view` prefixed endpoint (unprefixed `/view` is deprecated upstream)
+
 ## v1.3.1
 
 - TagForge unpinned to `main` (was v2.5.9): the baked node now carries the `Anima` base_model preset, so `WildcardProcessor` no longer rejects `base_model: "Anima"` at prompt validation. Baked-node cleanup: dropped `ComfyUI-Impact-Pack`, `ComfyUI-Impact-Subpack`, `rgthree-comfy`, `ComfyUI-KJNodes` and `ComfyUI-Easy-Use` — no workflow uses them anymore (ForgePack's ForgeDetailer replaced the Impact detectors); the dead `build_sam` patch left by Impact's SAMLoader removed from the entrypoint
