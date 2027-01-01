@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.5
+
+- Models: `pimpmyanima_v2.safetensors` added to `models-deprecated.txt` — replaced by `pimpmyanimaPMPReforged_v2` in v1.3.3; existing volumes now self-clean the stale file on cold boot
+
 ## v1.3.4
 
 - Branding: worker renamed to "Image Generation - Qwen | Krea | Pony | Anima" (hub title, README H1); new media banner; Ko-fi badge aligned to shields.io for-the-badge style
