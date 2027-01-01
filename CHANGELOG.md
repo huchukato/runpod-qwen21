@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.3
+
+- Models: PimpMyAnima LoRA swapped to `pimpmyanimaPMPReforged_v2` (retrained on expanded dataset; baked workflow uses it at 0.8)
+
 ## v1.3.2
 
 - `/api/view` prefixed endpoint (unprefixed `/view` is deprecated upstream)

@@ -43,4 +43,4 @@ diffusion_models	anima-base-v1.0.safetensors	https://huggingface.co/circlestone-
 text_encoders	qwen_3_06b_base.safetensors	https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors
 # ── VAE: shared — qwen_image_vae.safetensors already in the Krea block above ──
 # ── PimpMyAnima LoRA ──
-loras	pimpmyanima_v2.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/anima/pimpmyanima_v2.safetensors
+loras	pimpmyanimaPMPReforged_v2.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/anima/pimpmyanimaPMPReforged_v2.safetensors
