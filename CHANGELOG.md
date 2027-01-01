@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.4
+
+- Branding: worker renamed to "Image Generation - Qwen | Krea | Pony | Anima" (hub title, README H1); new media banner; Ko-fi badge aligned to shields.io for-the-badge style
+
 ## v1.3.3
 
 - Models: PimpMyAnima LoRA swapped to `pimpmyanimaPMPReforged_v2` (retrained on expanded dataset; baked workflow uses it at 0.8)
