@@ -1,6 +1,6 @@
-![Qwen Image 2.1 — Wildcard Stack](https://raw.githubusercontent.com/huchukato/runpod-qwen21/main/media/banner.png)
+![Image Generation — Qwen 2.1 | Krea 2 | Pony | Anima](https://raw.githubusercontent.com/huchukato/runpod-qwen21/main/media/banner.png)
 
-# Qwen Image 2.1 — ComfyUI Serverless Worker
+# Image Generation — ComfyUI Serverless Worker
 
 [![Runpod](https://api.runpod.io/badge/huchukato/runpod-qwen21)](https://get.runpod.io/huchukato-wrk-qwen21?sid1=github)
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>

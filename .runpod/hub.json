@@ -1,6 +1,6 @@
 {
-  "title": "Qwen Image 2.1 - Generate & Edit",
-  "description": "ComfyUI serverless worker for Qwen Image 2.1: text-to-image and image editing with wildcard prompt expansion, a Qwen3-VL prompt enhancer, and Pony/Illustrious checkpoint workflows. Models auto-download to your network volume on first boot.",
+  "title": "Image Generation - Qwen | Krea | Pony | Anima",
+  "description": "ComfyUI serverless worker for image generation — Qwen Image 2.1, Krea 2, Pony/Illustrious and Anima Base: text-to-image and image editing with wildcard prompt expansion and an uncensored Qwen3-VL enhancer. Models auto-download to your network volume on first boot.",
   "type": "serverless",
   "category": "image",
   "iconUrl": "https://raw.githubusercontent.com/huchukato/runpod-qwen21/main/media/icon.png",
