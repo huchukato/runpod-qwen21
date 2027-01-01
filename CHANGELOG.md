@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.6
+
+- Models: `bfs_head_v1.1_qwen_2.1.safetensors` added to the manifest — BFS head-swap LoRA for Qwen Image 2.1 (trained on the turbo checkpoint; selectable in the Edit workflow's LoRA slot, strength 1.0)
+
 ## v1.3.5
 
 - Models: `pimpmyanima_v2.safetensors` added to `models-deprecated.txt` — replaced by `pimpmyanimaPMPReforged_v2` in v1.3.3; existing volumes now self-clean the stale file on cold boot

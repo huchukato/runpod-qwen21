@@ -41,13 +41,14 @@ Deployed the endpoint? Drive it with ForgeHub — workflows, wildcard browsing, 
 | `qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors` | [craftingmod/Qwen3-VL-8B-Heretic-INT8](https://huggingface.co/craftingmod/Qwen3-VL-8B-Heretic-INT8) |
 | `qwen_image_2.1_vae_bf16.safetensors` | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) |
 | `elusarcas-qwen2-1-detailer-v1.safetensors` | [reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora](https://huggingface.co/reverentelusarca/elusarcas-qwen-2.1-detail-enhancer-lora) |
+| `bfs_head_v1.1_qwen_2.1.safetensors` (BFS head-swap LoRA) | [Alissonerdx/BFS-Best-Face-Swap](https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap) |
 | `ilustmix_v111`, `pimpmypony_pmpIncaseStyle` (other Pony/Illustrious ckpts stay on the garage — fetch via the checkpoint panel) | [huchukato/garage](https://huggingface.co/huchukato/garage) |
 | `qwen35-9b-heretic-forge-Q6_K.gguf` + `mmproj-BF16.gguf` | [huchukato/qwen35-9b-heretic-forge-GGUF](https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF) |
 | `krea2_turbo_int8_convrot.safetensors` + `qwen_image_vae.safetensors` | [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) |
 | `qwen3-vl-4b-heretic_int8.safetensors` (Krea text encoder) | [DreamFast/Qwen3-VL-4b-Heretic-ComfyUI](https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI) |
 | `krea2_identity_edit_v2` + `krea2_general_edit_v2.safetensors` | [conradlocke/krea2-identity-edit](https://huggingface.co/conradlocke/krea2-identity-edit) |
 | `anima-base-v1.0.safetensors` + `qwen_3_06b_base.safetensors` | [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) |
-| `pimpmyanima_v2.safetensors` (Anima LoRA) | [huchukato/garage](https://huggingface.co/huchukato/garage) |
+| `pimpmyanimaPMPReforged_v2.safetensors` (Anima LoRA) | [huchukato/garage](https://huggingface.co/huchukato/garage) |
 
 ## Job input
 

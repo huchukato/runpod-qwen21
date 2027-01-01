@@ -12,6 +12,8 @@ text_encoders	qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors	https://huggingf
 vae	qwen_image_2.1_vae_bf16.safetensors	https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors
 # ── Elusarcas detail-enhancer LoRA ──
 loras	elusarcas-qwen2-1-detailer-v1.safetensors	https://huggingface.co/huchukato/garage/resolve/main/loras/qwen/elusarcas-qwen2-1-detailer-v1.safetensors
+# ── BFS head-swap LoRA v1.1 (Qwen 2.1, trained on the turbo checkpoint) ──
+loras	bfs_head_v1.1_qwen_2.1.safetensors	https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/resolve/main/bfs_head_v1.1_qwen_2.1.safetensors
 # ══ Pony / Illustrious checkpoints ══
 checkpoints	pimpmypony_pmpReforged.safetensors	https://huggingface.co/huchukato/garage/resolve/main/checkpoints/pmp/pimpmypony_pmpReforged.safetensors
 # ── Extra checkpoints kept off the auto-download (slim image for new users; fetch via the checkpoint panel or HF links) ──
